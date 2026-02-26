@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For Macchi 🌸</title>
+
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Segoe UI', sans-serif;
+      background: url('background.jpg') center / cover no-repeat fixed;
+      overflow: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: rgba(255, 245, 250, 0.65);
+      backdrop-filter: blur(3px);
+      z-index: 0;
+    }
+
+    /* Falling petals */
+    .petals span {
+      position: absolute;
+      top: -10%;
+      width: 18px;
+      height: 18px;
+      background: radial-gradient(circle at 30% 30%, #ffd6e8, #ff8fb1);
+      border-radius: 60% 40% 60% 40%;
+      opacity: 0.8;
+      animation: fall linear infinite;
+      z-index: 0;
+    }
+
+    @keyframes fall {
+      from { transform: translateY(0) rotate(0deg); }
+      to { transform: translateY(120vh) rotate(360deg); }
+    }
+
+    /* Card */
+    .card {
+      position: relative;
+      z-index: 1;
+      background: rgba(255, 255, 255, 0.92);
+      width: 360px;
+      padding: 30px;
+      border-radius: 26px;
+      box-shadow: 0 30px 60px rgba(0,0,0,0.2);
+      text-align: center;
+      animation: float 4s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+
+    /* Bloom */
+    .bloom {
+      margin-bottom: 12px;
+      animation: bloomIn 2s ease forwards;
+    }
+
+    @keyframes bloomIn {
+      0% { transform: scale(0); opacity: 0; }
+      60% { transform: scale(1.1); opacity: 1; }
+      100% { transform: scale(1); }
+    }
+
+    #petalGroup {
+      transform-origin: center;
+      animation: rotateBloom 18s linear infinite;
+    }
+
+    @keyframes rotateBloom {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .name-caption {
+      font-size: 0.95rem;
+      color: #ff5c8a;
+      margin-top: -6px;
+    }
+
+    p {
+      font-size: 1.02rem;
+      line-height: 1.55;
+      margin: 8px 0;
+      color: #333;
+    }
+
+    button {
+      margin-top: 16px;
+      padding: 10px 22px;
+      border: none;
+      border-radius: 30px;
+      background: linear-gradient(135deg, #ff6f91, #ff9671);
+      color: white;
+      font-size: 1rem;
+      cursor: pointer;
+      box-shadow: 0 10px 20px rgba(255,111,145,0.4);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 28px rgba(255,111,145,0.5);
+    }
+
+    .hidden { display: none; }
+
+    .heart {
+      font-size: 2.2rem;
+      animation: pulse 1.2s infinite;
+      margin: 10px 0;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.25); }
+      100% { transform: scale(1); }
+    }
+
+    .music-note {
+      font-size: 0.9rem;
+      margin-top: 8px;
+      color: #777;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="petals">
+    <span style="left:5%; animation-duration:12s"></span>
+    <span style="left:15%; animation-duration:10s"></span>
+    <span style="left:30%; animation-duration:14s"></span>
+    <span style="left:45%; animation-duration:11s"></span>
+    <span style="left:60%; animation-duration:13s"></span>
+    <span style="left:75%; animation-duration:9s"></span>
+    <span style="left:90%; animation-duration:15s"></span>
+  </div>
+
+  <div class="card">
+    <div class="bloom">
+      <svg viewBox="0 0 200 200" width="160" height="160">
+        <circle cx="100" cy="100" r="20" fill="#ff5c8a" />
+        <g id="petalGroup">
+          <ellipse cx="100" cy="40" rx="22" ry="45" fill="#ffd6e8" />
+          <ellipse cx="100" cy="40" rx="22" ry="45" fill="#ffc2dc" transform="rotate(45 100 100)" />
+          <ellipse cx="100" cy="40" rx="22" ry="45" fill="#ffb3d5" transform="rotate(90 100 100)" />
+          <ellipse cx="100" cy="40" rx="22" ry="45" fill="#ffcce6" transform="rotate(135 100 100)" />
+          <ellipse cx="100" cy="40" rx="22" ry="45" fill="#ffd9ec" transform="rotate(180 100 100)" />
+          <ellipse cx="100" cy="40" rx="22" ry="45" fill="#ffc2dc" transform="rotate(225 100 100)" />
+          <ellipse cx="100" cy="40" rx="22" ry="45" fill="#ffb3d5" transform="rotate(270 100 100)" />
+          <ellipse cx="100" cy="40" rx="22" ry="45" fill="#ffd6e8" transform="rotate(315 100 100)" />
+        </g>
+        <text x="100" y="108" text-anchor="middle" font-size="18" fill="white" font-weight="bold">Macchi</text>
+      </svg>
+      <p class="name-caption">You bloom differently 🌸</p>
+    </div>
+
+    <p id="message">I made this little world just for you.</p>
+    <button onclick="nextMessage()">Tap gently 💗</button>
+
+    <div id="extra" class="hidden">
+      <div class="heart">❤️</div>
+      <p>My cute pie,</p>
+      <p><b>the 8th wonder of the world</b>,</p>
+      <p><b>the loveliest woman in India</b>.</p>
+      <p>You make existing feel softer.</p>
+      <p class="music-note">♪ music is playing just for us</p>
+    </div>
+
+    <audio id="song" loop>
+      <source src="best-friend-arpit-bala.mp3" type="audio/mpeg" />
+    </audio>
+  </div>
+
+  <script>
+    let step = 0;
+    function nextMessage() {
+      const msg = document.getElementById('message');
+      const extra = document.getElementById('extra');
+      const song = document.getElementById('song');
+
+      if (step === 0) {
+        msg.textContent = 'Because some people deserve more than words.';
+        step++;
+      } else if (step === 1) {
+        msg.textContent = 'So I added petals, music, and my whole heart.';
+        song.play().catch(() => {});
+        step++;
+      } else {
+        msg.textContent = 'This is how special you are to me:';
+        extra.classList.remove('hidden');
+      }
+    }
+  </script>
+</body>
+</html>
